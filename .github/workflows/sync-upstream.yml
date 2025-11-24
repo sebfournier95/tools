@@ -97,10 +97,10 @@ jobs:
         run: |
           git remote add upstream https://github.com/matchID-project/tools.git || true
           git fetch upstream
-          git fetch origin fork:fork
-          git checkout -B fork origin/fork
+          git fetch origin fork-master:fork-master
+          git checkout -B fork-master origin/fork-master
           git merge upstream/master --no-edit
-          git push origin fork
+          git push origin fork-master
 
       - name: Notifier Discord - Succès
         if: success() && (steps.compare.outputs.commit_changed == 'true' || steps.compare.outputs.release_changed == 'true')
